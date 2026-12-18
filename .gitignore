@@ -1,0 +1,23 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.idea/
+.claude/
+.venv/
+
+# Local runtime artifacts
+logs/
+data/runtime/
+data/external/runtime/
+chroma_db/
+evals/results/
+
+# Local secrets
+.env
+.env.*
+!.env.example
+
+# Generated test reports
+reports/
+allure-results/
+allure-report/

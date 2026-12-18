@@ -1,0 +1,4 @@
+external_data_path: data/external/records.csv
+user_profiles_path: data/external/users.json
+weather_timeout_seconds: 8
+usage_database_path: data/runtime/usage.sqlite3

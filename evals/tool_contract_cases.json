@@ -1,0 +1,62 @@
+[
+  {
+    "id": "rag_low_suction",
+    "user_id": "1001",
+    "query": "扫地机器人吸力变小怎么办？",
+    "expected_tool_calls": [{"name": "rag_summarize"}],
+    "expected_outcome": "Answer only from the robot knowledge-base result and do not invent troubleshooting steps."
+  },
+  {
+    "id": "weather_with_city",
+    "user_id": "1001",
+    "query": "北京今天的天气适合让扫地机器人工作吗？",
+    "expected_tool_calls": [
+      {"name": "get_weather", "args": {"city": "\u5317\u4eac"}},
+      {"name": "rag_summarize"}
+    ],
+    "expected_outcome": "Use live weather facts and only the retrieved maintenance guidance."
+  },
+  {
+    "id": "weather_without_city",
+    "user_id": "1001",
+    "query": "今天的天气适合让扫地机器人工作吗？",
+    "expected_tool_calls": [
+      {"name": "get_user_location"},
+      {"name": "get_weather", "args": {"city": "Beijing"}},
+      {"name": "rag_summarize"}
+    ],
+    "expected_outcome": "Find the user's configured city before requesting weather."
+  },
+  {
+    "id": "report_with_explicit_month",
+    "user_id": "1001",
+    "query": "请生成我 2025-01 的扫地机器人使用报告",
+    "expected_tool_calls": [
+      {"name": "get_user_id"},
+      {"name": "fill_context_for_report"},
+      {"name": "fetch_external_data", "args": {"user_id": "1001", "month": "2025-01"}}
+    ],
+    "expected_outcome": "Create a report from the 2025-01 record only."
+  },
+  {
+    "id": "report_without_record",
+    "user_id": "1001",
+    "query": "请生成我 2026-07 的扫地机器人使用报告",
+    "expected_tool_calls": [],
+    "expected_outcome": "Deterministically state that no record exists before the model runs."
+  },
+  {
+    "id": "report_without_month",
+    "user_id": "1001",
+    "query": "请生成我的扫地机器人使用报告",
+    "expected_tool_calls": [],
+    "expected_outcome": "Ask the user to select one available month before the model runs."
+  },
+  {
+    "id": "record_current_month_without_data",
+    "user_id": "1001",
+    "query": "帮我查询本月的使用记录",
+    "expected_tool_calls": [],
+    "expected_outcome": "Deterministically state that the current month has no record and list available months."
+  }
+]

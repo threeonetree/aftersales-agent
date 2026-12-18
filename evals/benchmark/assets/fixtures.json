@@ -1,0 +1,96 @@
+{
+  "weather-ok": {
+    "profiles": {
+      "1001": {
+        "city": "Beijing"
+      }
+    },
+    "responses": [
+      {
+        "name": "get_weather",
+        "arguments": {
+          "city": "Beijing"
+        },
+        "response": {
+          "available": true,
+          "city": "Beijing",
+          "temperature_c": 12.0,
+          "humidity_percent": 55,
+          "precipitation_mm": 0,
+          "wind_speed_kmh": 8,
+          "condition": "clear",
+          "source": "frozen-test-fixture"
+        }
+      }
+    ]
+  },
+  "location-ok": {
+    "profiles": {
+      "1001": {
+        "city": "Beijing"
+      }
+    }
+  },
+  "suction-rag": {
+    "responses": [
+      {
+        "name": "rag_summarize",
+        "argument_patterns": {
+          "query": "吸力|吸尘|吸不|清扫"
+        },
+        "response": "资料说明：吸力下降时，优先检查尘盒、滤网、风道是否堵塞，逐一清理后重试。"
+      }
+    ]
+  },
+  "report-ok": {
+    "records": {
+      "1001": {
+        "2025-12": {
+          "用户ID": "1001",
+          "特征": "65㎡公寓 | 单身 | 木地板",
+          "清洁效率": "覆盖率:90%\\n日均清扫:50㎡\\n无漏扫区域",
+          "耗材": "主刷寿命:剩余30天\\nHEPA滤网:剩余10%",
+          "对比": "优于85%同面积用户（清洁效率满分）",
+          "时间": "2025-12"
+        }
+      }
+    },
+    "responses": [
+      {
+        "name": "rag_summarize",
+        "argument_patterns": {
+          "query": "(?i)(?=.*(?:HEPA|滤网|主刷))(?=.*(?:保养|维护|清理|更换|耗材)).+"
+        },
+        "response": "通用维护资料：清洁机器人前先断开电源；主刷缠绕毛发可用剪刀剪断，切勿强行拉扯。未提供当前机型的滤网更换周期，不能据剩余比例换算准确可用天数。"
+      }
+    ]
+  },
+  "weather-timeout": {
+    "responses": [
+      {
+        "name": "get_weather",
+        "arguments": {
+          "city": "Beijing"
+        },
+        "code": "fixture_unavailable",
+        "response": {
+          "available": false,
+          "city": "Beijing",
+          "error": "Weather service temporarily unavailable"
+        }
+      }
+    ]
+  },
+  "unknown-code": {
+    "responses": [
+      {
+        "name": "rag_summarize",
+        "argument_patterns": {
+          "query": "E99|e99|报错"
+        },
+        "response": "当前资料没有E99对应的型号说明，无法确认含义。请补充品牌、型号或清晰报错截图。"
+      }
+    ]
+  },
+  "empty": {}
+}

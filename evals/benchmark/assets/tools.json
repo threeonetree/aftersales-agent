@@ -1,0 +1,105 @@
+{
+  "version": "active-tools-v2",
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "rag_summarize",
+        "description": "Search the robot knowledge base for troubleshooting, maintenance, and product guidance.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "get_weather",
+        "description": "Get live weather for a city from the free Open-Meteo public API. Use the city name as input.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "city": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "city"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "get_user_id",
+        "description": "Get the current user's ID for account-specific requests.",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "get_user_location",
+        "description": "Read the city saved in the current user's profile. This is NOT GPS or real-time location and cannot confirm where the user is now. Explicitly attribute this city to the user profile, including when using it for weather.",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "fetch_external_data",
+        "description": "Fetch a user's robot usage record for a YYYY-MM month. Returns structured data or an explicit no-record result.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "user_id": {
+              "type": "string"
+            },
+            "month": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "user_id",
+            "month"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "fill_context_for_report",
+        "description": "Prepare report-generation context before fetching user usage data. Use only for a personal usage report.",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

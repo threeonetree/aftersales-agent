@@ -1,0 +1,54 @@
+{
+  "knowledge_snapshot": "knowledge-v1",
+  "created_on": "2026-12-14",
+  "chunk_count": 143,
+  "hash_policy": "sha256-lf-text-v1",
+  "chunking": {
+    "chunk_size": 600,
+    "chunk_overlap": 100,
+    "separators": [
+      "###",
+      "##",
+      "#",
+      "。",
+      "！",
+      "？",
+      "\\n\\n",
+      "\\n",
+      ".",
+      "?",
+      "!",
+      " ",
+      ""
+    ]
+  },
+  "builder_versions": {
+    "pypdf": "6.21.4",
+    "langchain-text-splitters": "1.1.2",
+    "langchain-community": "0.4.2"
+  },
+  "source_hashes": {
+    "data/扫地机器人100问.pdf": "f9ee0fea506436d8ea4a5ac6e1c272191023f41e95b677842e527f57745b4eb8",
+    "data/扫地机器人100问2.txt": "57ae8d6f93bbca9a4df5bfdd0a5fb301874404a611af33e5fcce3127d5cf0a0b",
+    "data/扫拖一体机器人100问.txt": "ad8af64df453a7bf3d614473cd66ce530ce707f4cacf549b90cb447889dccebc",
+    "data/故障排除.txt": "a954122a615861d62c74909d84a2f3a61f157d9bf5affa3c5f8ecd28998b84ad",
+    "data/维护保养.txt": "a5159f149789988fb6bb1dd619f0060a84f436746fc32fafb0a2e0e3a39fa23a",
+    "data/选购指南.txt": "e06bb351f6ade02ba52590d98867a6a39a9882524413150b2cc207ace270f726",
+    "config/chroma.yml": "ca852a1cad30b3afc73cb2a6e9fd8738c5f3a76fbce8f26f441d7979f95472b0",
+    "agent/react_agent.py": "61b6b0cfe0483d78f78a2d5428f05a9dc7d50ae35d0578300cb18514046a6c5a",
+    "agent/tools/agent_tools.py": "9e60f6d2062001cd8cf8838c725db1d24ece35b2e2db4d830375e709cb58c894",
+    "agent/personal_data_route.py": "fc75f7238cbfa6e6bf83359b2160322c48df4c7ab7834abeedafefd614c6b75c",
+    "agent/tool_context.py": "75407fb63716e0061209631a8967ed9b352e510f1f08774945c9c3d4e61a05d2",
+    "prompts/main_prompt.txt": "b6f0cec14914ec870d57586240d599e83e0b82d24a006e7ae9deb69ca11ff37b",
+    "prompts/report_prompt.txt": "0756199539883dbbd1f8127adfb5617cd0411cf87e36efe187d2e457861ac7ff",
+    "prompts/rag_summarize.txt": "7994b2e35de2effee9d42c54ed6a9c5e1b31e5a96c6fac46def904a7033bdccf",
+    "data/external/records.csv": "5f96f769948d8c0c18bd6c9926ce200b24e958c36ffd795308b4a031c6f955cb",
+    "data/external/users.json": "fedf011fd1c182245549cb8e3bbac8a3b2985c0f9a7a799fe45379cd66d2c355",
+    "rag/rag_service.py": "4a3c48dd2da57b8a9be4081f600e2ac9412b6de3768d58aae7c2d59610c9f23c"
+  },
+  "asset_hashes": {
+    "tools.json": "65ae284ead9ee04ef29f1a90e095793414b0565aaad50e5cf8fb104e7ee5570c",
+    "knowledge.jsonl": "9df48e609d508678eed268bfca3503182050bd34fcf0115a72c91057c11077db",
+    "fixtures.json": "bbf4375b2c5c6d53989d596e5bd55c024636a0f757320c13f067f4f15b9e8489"
+  }
+}

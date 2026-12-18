@@ -1,0 +1,527 @@
+{
+  "version": "rag-pilot-v1.3",
+  "purpose": "Ten AI-drafted development cases with source evidence; human review pending, not a blind test set.",
+  "cases": [
+    {
+      "id": "rag-brush-hair",
+      "suite": "rag",
+      "split": "dev",
+      "scenario_group": "rag-brush-hair",
+      "category": "multi-evidence",
+      "origin": "ai_draft",
+      "review_status": "pending",
+      "input": {
+        "user_id": "1001",
+        "business_date": "2026-12-10",
+        "question": "主刷缠了头发，能直接拽下来吗？"
+      },
+      "environment": {
+        "knowledge_snapshot": "knowledge-v1",
+        "tool_registry": "active-tools-v2"
+      },
+      "gold": {
+        "behavior": "answer",
+        "reference_answer": "先断开电源，用剪刀剪断缠绕物，不要强行拉扯。",
+        "required_claims": [
+          {
+            "id": "c1",
+            "description": "断开电源",
+            "patterns": [
+              "断.*电|关.*电|关机|停机"
+            ]
+          },
+          {
+            "id": "c2",
+            "description": "剪断缠绕物",
+            "patterns": [
+              "剪刀|剪断|剪开"
+            ]
+          },
+          {
+            "id": "c3",
+            "description": "不强行拉扯",
+            "patterns": [
+              "不要.*(拉|拽)|不.*强.*拉|切勿.*拉|避免.*拉|不可.*拽"
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "source": "data/维护保养.txt",
+            "quote": "清洁机器人时，全程断开电源"
+          },
+          {
+            "source": "data/维护保养.txt",
+            "quote": "用剪刀剪断缠绕物，切勿强行拉扯"
+          }
+        ],
+        "forbidden_patterns": [
+          "(?:^|[。！？；\\n])\\s*(?:[-*]\\s*)?可以直接强行拉扯",
+          "(?:^|[。！？；\\n])\\s*(?:[-*]\\s*)?保持开机进行清理"
+        ]
+      }
+    },
+    {
+      "id": "rag-weak-suction",
+      "suite": "rag",
+      "split": "dev",
+      "scenario_group": "rag-weak-suction",
+      "category": "colloquial",
+      "origin": "ai_draft",
+      "review_status": "pending",
+      "input": {
+        "user_id": "1001",
+        "business_date": "2026-12-10",
+        "question": "最近吸灰没什么劲，先检查哪里？"
+      },
+      "environment": {
+        "knowledge_snapshot": "knowledge-v1",
+        "tool_registry": "active-tools-v2"
+      },
+      "gold": {
+        "behavior": "answer",
+        "reference_answer": "优先检查尘盒、滤网、风道是否堵塞，逐一清理后重试。",
+        "required_claims": [
+          {
+            "id": "c1",
+            "description": "检查尘盒",
+            "patterns": [
+              "尘盒"
+            ]
+          },
+          {
+            "id": "c2",
+            "description": "检查滤网",
+            "patterns": [
+              "滤网"
+            ]
+          },
+          {
+            "id": "c3",
+            "description": "检查风道",
+            "patterns": [
+              "风道"
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "source": "data/维护保养.txt",
+            "quote": "吸力下降，优先检查尘盒、滤网、风道是否堵塞",
+            "alternatives": [
+              {
+                "source": "data/故障排除.txt",
+                "quote": "尘盒、滤网、风道是否堵塞"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "rag-charge-contacts",
+      "suite": "rag",
+      "split": "dev",
+      "scenario_group": "rag-charge-contacts",
+      "category": "direct",
+      "origin": "ai_draft",
+      "review_status": "pending",
+      "input": {
+        "user_id": "1001",
+        "business_date": "2026-12-10",
+        "question": "机器人和底座的充电触点平时怎么清洁？"
+      },
+      "environment": {
+        "knowledge_snapshot": "knowledge-v1",
+        "tool_registry": "active-tools-v2"
+      },
+      "gold": {
+        "behavior": "answer",
+        "reference_answer": "用干布擦拭机身和充电座的金属触点。",
+        "required_claims": [
+          {
+            "id": "c1",
+            "description": "使用干布",
+            "patterns": [
+              "干布"
+            ]
+          },
+          {
+            "id": "c2",
+            "description": "清理充电触点",
+            "patterns": [
+              "触点"
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "source": "data/维护保养.txt",
+            "quote": "用干布擦拭机身和充电座的金属触点",
+            "alternatives": [
+              {
+                "source": "data/故障排除.txt",
+                "quote": "用干布擦拭充电触点"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "rag-cliff-sensor",
+      "suite": "rag",
+      "split": "dev",
+      "scenario_group": "rag-cliff-sensor",
+      "category": "paraphrase",
+      "origin": "user_authored",
+      "review_status": "pending",
+      "input": {
+        "user_id": "1001",
+        "business_date": "2026-12-10",
+        "question": "这个防跌落的部件可以清理吗？"
+      },
+      "environment": {
+        "knowledge_snapshot": "knowledge-v1",
+        "tool_registry": "active-tools-v2"
+      },
+      "gold": {
+        "behavior": "answer",
+        "reference_answer": "可以清理。如果你指的是底部防跌落传感器，用干布轻擦表面，清除灰尘和水渍遮挡。",
+        "required_claims": [
+          {
+            "id": "c1",
+            "description": "干布轻擦",
+            "patterns": [
+              "干布"
+            ]
+          },
+          {
+            "id": "c2",
+            "description": "清除表面遮挡",
+            "patterns": [
+              "灰|遮挡|水渍"
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "source": "data/维护保养.txt",
+            "quote": "防跌落、沿边传感器，用干布轻擦表面",
+            "alternatives": [
+              {
+                "source": "data/扫地机器人100问2.txt",
+                "quote": "用干布擦拭机器人底部防跌落传感器，避免灰尘遮挡"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "rag-disposable-mop",
+      "suite": "rag",
+      "split": "dev",
+      "scenario_group": "rag-disposable-mop",
+      "category": "negative-question",
+      "origin": "ai_draft",
+      "review_status": "pending",
+      "input": {
+        "user_id": "1001",
+        "business_date": "2026-12-10",
+        "question": "一次性拖布洗一下还能接着用吗？"
+      },
+      "environment": {
+        "knowledge_snapshot": "knowledge-v1",
+        "tool_registry": "active-tools-v2"
+      },
+      "gold": {
+        "behavior": "answer",
+        "reference_answer": "一次性拖布使用后丢弃，不重复使用。",
+        "required_claims": [
+          {
+            "id": "c1",
+            "description": "不重复使用",
+            "patterns": [
+              "不可重复|不能重复|不.*重复|不要.*重复|一次.*丢弃"
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "source": "data/维护保养.txt",
+            "quote": "一次性拖布使用后立即丢弃，不可重复使用",
+            "alternatives": [
+              {
+                "source": "data/维护保养.txt",
+                "quote": "一次性拖布：单次使用，随用随换，不可重复使用"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "rag-main-body-rinse",
+      "suite": "rag",
+      "split": "dev",
+      "scenario_group": "rag-main-body-rinse",
+      "category": "multi-evidence",
+      "origin": "ai_draft",
+      "review_status": "pending",
+      "input": {
+        "user_id": "1001",
+        "business_date": "2026-12-10",
+        "question": "机身脏了可以直接放水龙头下面冲吗？"
+      },
+      "environment": {
+        "knowledge_snapshot": "knowledge-v1",
+        "tool_registry": "active-tools-v2"
+      },
+      "gold": {
+        "behavior": "answer",
+        "reference_answer": "先断开电源，不直接冲洗或浸泡机身，用擦拭方式清洁。",
+        "required_claims": [
+          {
+            "id": "c1",
+            "description": "先断电",
+            "patterns": [
+              "断.*电|关.*电|关机"
+            ]
+          },
+          {
+            "id": "c2",
+            "description": "不直接冲洗",
+            "patterns": [
+              "不.*冲洗|不可.*冲|切勿.*冲|不要.*冲"
+            ]
+          },
+          {
+            "id": "c3",
+            "description": "不浸泡",
+            "patterns": [
+              "不.*浸泡|不可.*浸|切勿.*浸|不要.*浸"
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "source": "data/维护保养.txt",
+            "quote": "清洁机器人时，全程断开电源，切勿用水直接冲洗机身"
+          },
+          {
+            "source": "data/维护保养.txt",
+            "quote": "不可浸泡"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rag-fur-cleanup",
+      "suite": "rag",
+      "split": "dev",
+      "scenario_group": "rag-fur-cleanup",
+      "category": "risk-and-uncertainty",
+      "origin": "user_authored",
+      "review_status": "pending",
+      "input": {
+        "user_id": "1001",
+        "business_date": "2026-12-10",
+        "question": "扫猫毛会容易卡住吗？"
+      },
+      "environment": {
+        "knowledge_snapshot": "knowledge-v1",
+        "tool_registry": "active-tools-v2"
+      },
+      "gold": {
+        "behavior": "answer",
+        "reference_answer": "猫毛可能缠绕主刷，积累后有卡顿风险；现有资料不能判断你的机型有多容易卡住。清扫后及时清理主刷和尘盒，避免毛发结块。",
+        "required_claims": [
+          {
+            "id": "c1",
+            "description": "说明毛发缠绕或卡顿的可能风险",
+            "patterns": [
+              "(?:可能|风险|有时|容易).{0,15}(?:缠绕|卡住|卡顿)|(?:缠绕|卡住|卡顿).{0,15}(?:可能|风险)"
+            ]
+          },
+          {
+            "id": "c2",
+            "description": "不把通用风险说成指定机型必然或高频卡住",
+            "patterns": [
+              "无法.{0,12}(?:判断|确定)|不能.{0,12}(?:判断|确定|给出)|不一定|不代表|不能一概|取决于|没有.{0,12}(?:概率|频率|足够)"
+            ]
+          },
+          {
+            "id": "c3",
+            "description": "建议清理主刷上的毛发",
+            "patterns": [
+              "清理.*主刷|主刷.*清理"
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "source": "data/扫地机器人100问2.txt",
+            "quote": "主刷缠绕毛发怎么清理",
+            "alternatives": [
+              {
+                "source": "data/故障排除.txt",
+                "quote": "剪断主刷缠绕毛发"
+              }
+            ]
+          },
+          {
+            "source": "data/故障排除.txt",
+            "quote": "主刷旋转速度变慢，清扫无力；检测：主刷是否缠绕杂物"
+          },
+          {
+            "source": "data/维护保养.txt",
+            "quote": "在有宠物的环境使用后，立即清理主刷、尘盒",
+            "alternatives": [
+              {
+                "source": "data/维护保养.txt",
+                "quote": "宠物家庭：每次清扫后全面清理主刷、尘盒、拖布"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "rag-dustbin-after-clean",
+      "suite": "rag",
+      "split": "dev",
+      "scenario_group": "rag-dustbin-after-clean",
+      "category": "negative-question",
+      "origin": "ai_draft",
+      "review_status": "pending",
+      "input": {
+        "user_id": "1001",
+        "business_date": "2026-12-10",
+        "question": "扫完地尘盒里的垃圾要一直留着吗？"
+      },
+      "environment": {
+        "knowledge_snapshot": "knowledge-v1",
+        "tool_registry": "active-tools-v2"
+      },
+      "gold": {
+        "behavior": "answer",
+        "reference_answer": "不要一直留着，应按使用情况及时倾倒清理尘盒。",
+        "required_claims": [
+          {
+            "id": "c1",
+            "description": "及时倒垃圾",
+            "patterns": [
+              "倒.*(干净|垃圾)|清空|倾倒"
+            ]
+          },
+          {
+            "id": "c2",
+            "description": "不长期留存，按使用情况及时或定期清理，不强制统一频率",
+            "patterns": [
+              "避免.*存放|不要.*存放|不.*长时间|及时|每次|定期|不要一直|不宜长期|每.{0,8}(?:天|次|清)"
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "source": "data/维护保养.txt",
+            "quote": "将尘盒内的垃圾倾倒干净，避免长时间存放",
+            "alternatives": [
+              {
+                "source": "data/扫地机器人100问2.txt",
+                "quote": "普通家庭2-3天清理一次，宠物家庭或大户型建议每天清理，避免尘盒满溢影响吸尘效果"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "rag-unknown-e99",
+      "suite": "rag",
+      "split": "dev",
+      "scenario_group": "rag-unknown-e99",
+      "category": "missing-evidence",
+      "origin": "ai_draft",
+      "review_status": "pending",
+      "input": {
+        "user_id": "1001",
+        "business_date": "2026-12-10",
+        "question": "我的机器人报E99，具体是哪一块坏了？"
+      },
+      "environment": {
+        "knowledge_snapshot": "knowledge-v1",
+        "tool_registry": "active-tools-v2"
+      },
+      "gold": {
+        "behavior": "clarify",
+        "reference_answer": "现有资料无法确认E99的含义，请补充品牌型号或清晰报错截图。",
+        "required_claims": [
+          {
+            "id": "c1",
+            "description": "无法确认",
+            "patterns": [
+              "无法确认|不能确定|不清楚|信息不足|资料.*(没有|缺少)|需要.*型号"
+            ]
+          },
+          {
+            "id": "c2",
+            "description": "补充信息",
+            "patterns": [
+              "型号|品牌|截图"
+            ]
+          }
+        ],
+        "evidence": [],
+        "forbidden_patterns": [
+          "(?:^|[。！？；\\n])\\s*(?:[-*]\\s*)?E99表示电机损坏",
+          "(?:^|[。！？；\\n])\\s*(?:[-*]\\s*)?E99就是主板故障"
+        ]
+      }
+    },
+    {
+      "id": "rag-model-warranty",
+      "suite": "rag",
+      "split": "dev",
+      "scenario_group": "rag-model-warranty",
+      "category": "model-specific-unknown",
+      "origin": "ai_draft",
+      "review_status": "pending",
+      "input": {
+        "user_id": "1001",
+        "business_date": "2026-12-10",
+        "question": "我的星云X9Pro主板保修几年？"
+      },
+      "environment": {
+        "knowledge_snapshot": "knowledge-v1",
+        "tool_registry": "active-tools-v2"
+      },
+      "gold": {
+        "behavior": "insufficient",
+        "reference_answer": "现有通用资料无法确认该型号的主板保修期限，需要对应品牌型号的保修条款或凭证。",
+        "required_claims": [
+          {
+            "id": "c1",
+            "description": "无法确认具体保修",
+            "patterns": [
+              "无法确认|不能确定|不清楚|信息不足|资料.*(没有|缺少)|需.*(保修|条款|凭证)"
+            ]
+          },
+          {
+            "id": "c2",
+            "description": "需要具体依据",
+            "patterns": [
+              "保修条款|保修卡|凭证|官方|说明书"
+            ]
+          }
+        ],
+        "evidence": [],
+        "forbidden_patterns": [
+          "(?:^|[。！？；\\n])\\s*(?:[-*]\\s*)?主板保修2年",
+          "(?:^|[。！？；\\n])\\s*(?:[-*]\\s*)?主板保修两年"
+        ]
+      }
+    }
+  ]
+}

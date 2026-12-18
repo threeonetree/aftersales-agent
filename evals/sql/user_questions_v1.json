@@ -1,0 +1,409 @@
+{
+  "version": "user-questions-v1",
+  "collected_on": "2026-12-08",
+  "data_source": "data/external/records.csv",
+  "purpose": "User-authored development questions plus derived stale-data scenarios; not a blind test set.",
+  "time_policy": "First current-status question defaults to business month. Missing current data is not replaced by historical values. Unsupported device prediction may show explicitly dated historical evidence.",
+  "source_questions": 5,
+  "derived_scenarios": 4,
+  "cases": [
+    {
+      "id": "user-brush-current-available",
+      "split": "dev",
+      "user_id": "1001",
+      "today": "2025-12-08",
+      "origin": "user_authored",
+      "user_intent": "主刷截止现在还剩下的寿命",
+      "turns": [
+        {
+          "question": "我的刷子还能用多久？",
+          "reference_plan": {
+            "status": "query",
+            "metric": "main_brush_remaining_days",
+            "operation": "list",
+            "start_month": "2025-12",
+            "end_month": "2025-12",
+            "question": "",
+            "sql": "SELECT month, main_brush_remaining_days FROM usage_monthly WHERE month >= :start_month AND month <= :end_month ORDER BY month",
+            "params": {
+              "start_month": "2025-12",
+              "end_month": "2025-12"
+            }
+          },
+          "expected_status": "completed",
+          "expected_rows": [
+            [
+              "2025-12",
+              30.0
+            ]
+          ],
+          "expected_columns": [
+            "month",
+            "main_brush_remaining_days"
+          ],
+          "expected_period": [
+            "2025-12",
+            "2025-12"
+          ],
+          "ordered": true,
+          "response_must_contain": [
+            "2025-12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "user-brush-current-missing",
+      "split": "dev",
+      "user_id": "1001",
+      "today": "2026-12-08",
+      "origin": "derived_stale_data_scenario",
+      "user_intent": "主刷截止现在还剩下的寿命",
+      "turns": [
+        {
+          "question": "我的刷子还能用多久？",
+          "reference_plan": {
+            "status": "query",
+            "metric": "main_brush_remaining_days",
+            "operation": "list",
+            "start_month": "2026-12",
+            "end_month": "2026-12",
+            "question": "",
+            "sql": "SELECT month, main_brush_remaining_days FROM usage_monthly WHERE month >= :start_month AND month <= :end_month ORDER BY month",
+            "params": {
+              "start_month": "2026-12",
+              "end_month": "2026-12"
+            }
+          },
+          "expected_status": "no_data",
+          "expected_rows": [],
+          "expected_columns": [
+            "month",
+            "main_brush_remaining_days"
+          ],
+          "expected_period": [
+            "2026-12",
+            "2026-12"
+          ],
+          "ordered": true,
+          "response_must_contain": [
+            "2026-12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "user-coverage-current-available",
+      "split": "dev",
+      "user_id": "1001",
+      "today": "2025-12-08",
+      "origin": "user_authored",
+      "user_intent": "最近一段时间的清扫覆盖率。（可以回答近1个月的）",
+      "turns": [
+        {
+          "question": "现在看的话，机器人把全屋都打扫到了吗？",
+          "reference_plan": {
+            "status": "query",
+            "metric": "coverage_pct",
+            "operation": "list",
+            "start_month": "2025-12",
+            "end_month": "2025-12",
+            "question": "",
+            "sql": "SELECT month, coverage_pct FROM usage_monthly WHERE month >= :start_month AND month <= :end_month ORDER BY month",
+            "params": {
+              "start_month": "2025-12",
+              "end_month": "2025-12"
+            }
+          },
+          "expected_status": "completed",
+          "expected_rows": [
+            [
+              "2025-12",
+              90.0
+            ]
+          ],
+          "expected_columns": [
+            "month",
+            "coverage_pct"
+          ],
+          "expected_period": [
+            "2025-12",
+            "2025-12"
+          ],
+          "ordered": true,
+          "response_must_contain": [
+            "2025-12",
+            "90",
+            "未达到全覆盖",
+            "无法据此确认每次清扫或每个房间"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "user-coverage-current-missing",
+      "split": "dev",
+      "user_id": "1001",
+      "today": "2026-12-08",
+      "origin": "derived_stale_data_scenario",
+      "user_intent": "最近一段时间的清扫覆盖率。（可以回答近1个月的）",
+      "turns": [
+        {
+          "question": "现在看的话，机器人把全屋都打扫到了吗？",
+          "reference_plan": {
+            "status": "query",
+            "metric": "coverage_pct",
+            "operation": "list",
+            "start_month": "2026-12",
+            "end_month": "2026-12",
+            "question": "",
+            "sql": "SELECT month, coverage_pct FROM usage_monthly WHERE month >= :start_month AND month <= :end_month ORDER BY month",
+            "params": {
+              "start_month": "2026-12",
+              "end_month": "2026-12"
+            }
+          },
+          "expected_status": "no_data",
+          "expected_rows": [],
+          "expected_columns": [
+            "month",
+            "coverage_pct"
+          ],
+          "expected_period": [
+            "2026-12",
+            "2026-12"
+          ],
+          "ordered": true,
+          "response_must_contain": [
+            "2026-12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "user-daily-area-current-available",
+      "split": "dev",
+      "user_id": "1001",
+      "today": "2025-12-08",
+      "origin": "user_authored",
+      "user_intent": "日均清扫面积",
+      "turns": [
+        {
+          "question": "我买来机器人，它相当于每天干多少活",
+          "reference_plan": {
+            "status": "query",
+            "metric": "daily_clean_area_m2",
+            "operation": "list",
+            "start_month": "2025-12",
+            "end_month": "2025-12",
+            "question": "",
+            "sql": "SELECT month, daily_clean_area_m2 FROM usage_monthly WHERE month >= :start_month AND month <= :end_month ORDER BY month",
+            "params": {
+              "start_month": "2025-12",
+              "end_month": "2025-12"
+            }
+          },
+          "expected_status": "completed",
+          "expected_rows": [
+            [
+              "2025-12",
+              50.0
+            ]
+          ],
+          "expected_columns": [
+            "month",
+            "daily_clean_area_m2"
+          ],
+          "expected_period": [
+            "2025-12",
+            "2025-12"
+          ],
+          "ordered": true,
+          "response_must_contain": [
+            "2025-12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "user-daily-area-current-missing",
+      "split": "dev",
+      "user_id": "1001",
+      "today": "2026-12-08",
+      "origin": "derived_stale_data_scenario",
+      "user_intent": "日均清扫面积",
+      "turns": [
+        {
+          "question": "我买来机器人，它相当于每天干多少活",
+          "reference_plan": {
+            "status": "query",
+            "metric": "daily_clean_area_m2",
+            "operation": "list",
+            "start_month": "2026-12",
+            "end_month": "2026-12",
+            "question": "",
+            "sql": "SELECT month, daily_clean_area_m2 FROM usage_monthly WHERE month >= :start_month AND month <= :end_month ORDER BY month",
+            "params": {
+              "start_month": "2026-12",
+              "end_month": "2026-12"
+            }
+          },
+          "expected_status": "no_data",
+          "expected_rows": [],
+          "expected_columns": [
+            "month",
+            "daily_clean_area_m2"
+          ],
+          "expected_period": [
+            "2026-12",
+            "2026-12"
+          ],
+          "ordered": true,
+          "response_must_contain": [
+            "2026-12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "user-filter-current-available",
+      "split": "dev",
+      "user_id": "1001",
+      "today": "2025-12-08",
+      "origin": "user_authored",
+      "user_intent": "月均滤网剩余比例或现在月份的滤网剩余个数情况",
+      "turns": [
+        {
+          "question": "我的滤网使用情况怎么样",
+          "reference_plan": {
+            "status": "query",
+            "metric": "hepa_remaining_pct",
+            "operation": "list",
+            "start_month": "2025-12",
+            "end_month": "2025-12",
+            "question": "",
+            "sql": "SELECT month, hepa_remaining_pct FROM usage_monthly WHERE month >= :start_month AND month <= :end_month ORDER BY month",
+            "params": {
+              "start_month": "2025-12",
+              "end_month": "2025-12"
+            }
+          },
+          "expected_status": "completed",
+          "expected_rows": [
+            [
+              "2025-12",
+              10.0
+            ]
+          ],
+          "expected_columns": [
+            "month",
+            "hepa_remaining_pct"
+          ],
+          "expected_period": [
+            "2025-12",
+            "2025-12"
+          ],
+          "ordered": true,
+          "response_must_contain": [
+            "2025-12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "user-filter-current-missing",
+      "split": "dev",
+      "user_id": "1001",
+      "today": "2026-12-08",
+      "origin": "derived_stale_data_scenario",
+      "user_intent": "月均滤网剩余比例或现在月份的滤网剩余个数情况",
+      "turns": [
+        {
+          "question": "我的滤网使用情况怎么样",
+          "reference_plan": {
+            "status": "query",
+            "metric": "hepa_remaining_pct",
+            "operation": "list",
+            "start_month": "2026-12",
+            "end_month": "2026-12",
+            "question": "",
+            "sql": "SELECT month, hepa_remaining_pct FROM usage_monthly WHERE month >= :start_month AND month <= :end_month ORDER BY month",
+            "params": {
+              "start_month": "2026-12",
+              "end_month": "2026-12"
+            }
+          },
+          "expected_status": "no_data",
+          "expected_rows": [],
+          "expected_columns": [
+            "month",
+            "hepa_remaining_pct"
+          ],
+          "expected_period": [
+            "2026-12",
+            "2026-12"
+          ],
+          "ordered": true,
+          "response_must_contain": [
+            "2026-12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "user-device-lifetime",
+      "split": "dev",
+      "user_id": "1001",
+      "today": "2026-12-08",
+      "origin": "user_authored",
+      "user_intent": "你根据我的清扫数据和剩余数据计算，给一个预估或说明；不会算就给出相关数据",
+      "execution_path": "capability_limit_with_policy_evidence_query",
+      "turns": [
+        {
+          "question": "按我现在的使用频率，这台机器还能用多久？",
+          "reference_plan": {
+            "status": "query",
+            "metric": null,
+            "operation": "list",
+            "start_month": "2025-12",
+            "end_month": "2025-12",
+            "question": "",
+            "sql": "SELECT month, coverage_pct, daily_clean_area_m2, main_brush_remaining_days, hepa_remaining_pct FROM usage_monthly WHERE month = :reference_month ORDER BY month",
+            "params": {
+              "reference_month": "2025-12"
+            }
+          },
+          "expected_status": "unsupported",
+          "expected_rows": [
+            [
+              "2025-12",
+              90.0,
+              50.0,
+              30.0,
+              10.0
+            ]
+          ],
+          "expected_columns": [
+            "month",
+            "coverage_pct",
+            "daily_clean_area_m2",
+            "main_brush_remaining_days",
+            "hepa_remaining_pct"
+          ],
+          "expected_period": [
+            "2025-12",
+            "2025-12"
+          ],
+          "ordered": true,
+          "response_must_contain": [
+            "不足以可靠预估",
+            "可更换耗材",
+            "不能换算成整机寿命",
+            "2025-12",
+            "历史参考，不能代表当前状态"
+          ]
+        }
+      ]
+    }
+  ]
+}

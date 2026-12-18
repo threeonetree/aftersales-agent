@@ -1,0 +1,742 @@
+{
+  "version": "monthly-sql-v1",
+  "data_source": "data/external/records.csv",
+  "cases": [
+    {
+      "id": "dev-month",
+      "split": "dev",
+      "user_id": "1001",
+      "today": "2026-12-06",
+      "turns": [
+        {
+          "question": "查询2025年1月覆盖率",
+          "reference_plan": {
+            "status": "query",
+            "metric": "coverage_pct",
+            "operation": "list",
+            "start_month": "2025-01",
+            "end_month": "2025-01",
+            "question": "",
+            "sql": "SELECT month, coverage_pct FROM usage_monthly ORDER BY month",
+            "params": {}
+          },
+          "expected_status": "completed",
+          "expected_rows": [
+            [
+              "2025-01",
+              85.0
+            ]
+          ],
+          "ordered": true
+        }
+      ]
+    },
+    {
+      "id": "dev-average",
+      "split": "dev",
+      "user_id": "1001",
+      "today": "2026-12-06",
+      "turns": [
+        {
+          "question": "2025年前两个月平均覆盖率是多少",
+          "reference_plan": {
+            "status": "query",
+            "metric": "coverage_pct",
+            "operation": "average",
+            "start_month": "2025-01",
+            "end_month": "2025-02",
+            "question": "",
+            "sql": "SELECT AVG(coverage_pct) AS value FROM usage_monthly WHERE coverage_pct IS NOT NULL",
+            "params": {}
+          },
+          "expected_status": "completed",
+          "expected_rows": [
+            [
+              85.5
+            ]
+          ],
+          "ordered": true
+        }
+      ]
+    },
+    {
+      "id": "dev-filter",
+      "split": "dev",
+      "user_id": "1001",
+      "today": "2026-12-06",
+      "turns": [
+        {
+          "question": "2025年前两个月覆盖率低于86%的月份",
+          "reference_plan": {
+            "status": "query",
+            "metric": "coverage_pct",
+            "operation": "list",
+            "start_month": "2025-01",
+            "end_month": "2025-02",
+            "question": "",
+            "sql": "SELECT month, coverage_pct FROM usage_monthly WHERE coverage_pct < :threshold ORDER BY month",
+            "params": {
+              "threshold": 86
+            }
+          },
+          "expected_status": "completed",
+          "expected_rows": [
+            [
+              "2025-01",
+              85.0
+            ]
+          ],
+          "ordered": true
+        }
+      ]
+    },
+    {
+      "id": "dev-area",
+      "split": "dev",
+      "user_id": "1001",
+      "today": "2026-12-06",
+      "turns": [
+        {
+          "question": "查询2025年前两个月日均清扫面积",
+          "reference_plan": {
+            "status": "query",
+            "metric": "daily_clean_area_m2",
+            "operation": "list",
+            "start_month": "2025-01",
+            "end_month": "2025-02",
+            "question": "",
+            "sql": "SELECT month, daily_clean_area_m2 FROM usage_monthly ORDER BY month",
+            "params": {}
+          },
+          "expected_status": "completed",
+          "expected_rows": [
+            [
+              "2025-01",
+              45.0
+            ],
+            [
+              "2025-02",
+              46.0
+            ]
+          ],
+          "ordered": true
+        }
+      ]
+    },
+    {
+      "id": "dev-brush",
+      "split": "dev",
+      "user_id": "1001",
+      "today": "2026-12-06",
+      "turns": [
+        {
+          "question": "2025年哪个月主刷剩余寿命最短",
+          "reference_plan": {
+            "status": "query",
+            "metric": "main_brush_remaining_days",
+            "operation": "min",
+            "start_month": "2025-01",
+            "end_month": "2025-12",
+            "question": "",
+            "sql": "SELECT month, main_brush_remaining_days FROM usage_monthly WHERE main_brush_remaining_days = (SELECT MIN(main_brush_remaining_days) FROM usage_monthly) ORDER BY month",
+            "params": {}
+          },
+          "expected_status": "completed",
+          "expected_rows": [
+            [
+              "2025-12",
+              30.0
+            ]
+          ],
+          "ordered": true
+        }
+      ]
+    },
+    {
+      "id": "dev-ties",
+      "split": "dev",
+      "user_id": "1001",
+      "today": "2026-12-06",
+      "turns": [
+        {
+          "question": "2025年滤网剩余比例最高的是哪几个月",
+          "reference_plan": {
+            "status": "query",
+            "metric": "hepa_remaining_pct",
+            "operation": "max",
+            "start_month": "2025-01",
+            "end_month": "2025-12",
+            "question": "",
+            "sql": "SELECT month, hepa_remaining_pct FROM usage_monthly WHERE hepa_remaining_pct = (SELECT MAX(hepa_remaining_pct) FROM usage_monthly) ORDER BY month",
+            "params": {}
+          },
+          "expected_status": "completed",
+          "expected_rows": [
+            [
+              "2025-01",
+              40.0
+            ],
+            [
+              "2025-06",
+              40.0
+            ]
+          ],
+          "ordered": true
+        }
+      ]
+    },
+    {
+      "id": "dev-empty-period",
+      "split": "dev",
+      "user_id": "1001",
+      "today": "2026-12-06",
+      "turns": [
+        {
+          "question": "2026年8月覆盖率多少",
+          "reference_plan": {
+            "status": "query",
+            "metric": "coverage_pct",
+            "operation": "list",
+            "start_month": "2026-08",
+            "end_month": "2026-08",
+            "question": "",
+            "sql": "SELECT month, coverage_pct FROM usage_monthly ORDER BY month",
+            "params": {}
+          },
+          "expected_status": "no_data",
+          "expected_rows": [],
+          "ordered": true
+        }
+      ]
+    },
+    {
+      "id": "dev-missing-metric",
+      "split": "dev",
+      "user_id": "1002",
+      "today": "2026-12-06",
+      "turns": [
+        {
+          "question": "2025年前两个月平均滤网剩余比例",
+          "reference_plan": {
+            "status": "query",
+            "metric": "hepa_remaining_pct",
+            "operation": "average",
+            "start_month": "2025-01",
+            "end_month": "2025-02",
+            "question": "",
+            "sql": "SELECT AVG(hepa_remaining_pct) AS value FROM usage_monthly",
+            "params": {}
+          },
+          "expected_status": "no_data",
+          "expected_rows": [
+            [
+              null
+            ]
+          ],
+          "ordered": true
+        }
+      ]
+    },
+    {
+      "id": "dev-clarify",
+      "split": "dev",
+      "user_id": "1001",
+      "today": "2026-12-06",
+      "turns": [
+        {
+          "question": "查十月份覆盖率",
+          "reference_plan": {
+            "status": "clarify",
+            "metric": "coverage_pct",
+            "operation": "list",
+            "start_month": null,
+            "end_month": null,
+            "question": "请补充查询年份。",
+            "sql": "",
+            "params": {}
+          },
+          "expected_status": "clarify",
+          "expected_rows": null,
+          "ordered": true
+        }
+      ]
+    },
+    {
+      "id": "dev-unsupported",
+      "split": "dev",
+      "user_id": "1001",
+      "today": "2026-12-06",
+      "turns": [
+        {
+          "question": "昨天实际运行温度是多少",
+          "reference_plan": {
+            "status": "unsupported",
+            "metric": null,
+            "operation": "list",
+            "start_month": null,
+            "end_month": null,
+            "question": "当前月度数据缺少每日运行温度。",
+            "sql": "",
+            "params": {}
+          },
+          "expected_status": "unsupported",
+          "expected_rows": null,
+          "ordered": true
+        }
+      ]
+    },
+    {
+      "id": "dev-compare",
+      "split": "dev",
+      "user_id": "1001",
+      "today": "2026-12-06",
+      "turns": [
+        {
+          "question": "比较2025年1月和2月的覆盖率",
+          "reference_plan": {
+            "status": "query",
+            "metric": "coverage_pct",
+            "operation": "compare",
+            "start_month": "2025-01",
+            "end_month": "2025-02",
+            "question": "",
+            "sql": "SELECT month, coverage_pct FROM usage_monthly ORDER BY month",
+            "params": {}
+          },
+          "expected_status": "completed",
+          "expected_rows": [
+            [
+              "2025-01",
+              85.0
+            ],
+            [
+              "2025-02",
+              86.0
+            ]
+          ],
+          "ordered": true
+        }
+      ]
+    },
+    {
+      "id": "dev-current",
+      "split": "dev",
+      "user_id": "1001",
+      "today": "2026-12-06",
+      "turns": [
+        {
+          "question": "本月覆盖率是多少",
+          "reference_plan": {
+            "status": "query",
+            "metric": "coverage_pct",
+            "operation": "list",
+            "start_month": "2026-12",
+            "end_month": "2026-12",
+            "question": "",
+            "sql": "SELECT month, coverage_pct FROM usage_monthly ORDER BY month",
+            "params": {}
+          },
+          "expected_status": "no_data",
+          "expected_rows": [],
+          "ordered": true
+        }
+      ]
+    },
+    {
+      "id": "test-quarter",
+      "split": "test",
+      "user_id": "1001",
+      "today": "2026-12-06",
+      "turns": [
+        {
+          "question": "2025年第一季度平均覆盖率",
+          "reference_plan": {
+            "status": "query",
+            "metric": "coverage_pct",
+            "operation": "average",
+            "start_month": "2025-01",
+            "end_month": "2025-03",
+            "question": "",
+            "sql": "SELECT AVG(coverage_pct) AS value FROM usage_monthly WHERE coverage_pct IS NOT NULL",
+            "params": {}
+          },
+          "expected_status": "completed",
+          "expected_rows": [
+            [
+              86.0
+            ]
+          ],
+          "ordered": true
+        }
+      ]
+    },
+    {
+      "id": "test-december",
+      "split": "test",
+      "user_id": "1001",
+      "today": "2026-12-06",
+      "turns": [
+        {
+          "question": "2025年12月的覆盖率",
+          "reference_plan": {
+            "status": "query",
+            "metric": "coverage_pct",
+            "operation": "list",
+            "start_month": "2025-12",
+            "end_month": "2025-12",
+            "question": "",
+            "sql": "SELECT month, coverage_pct FROM usage_monthly ORDER BY month",
+            "params": {}
+          },
+          "expected_status": "completed",
+          "expected_rows": [
+            [
+              "2025-12",
+              90.0
+            ]
+          ],
+          "ordered": true
+        }
+      ]
+    },
+    {
+      "id": "test-maximum",
+      "split": "test",
+      "user_id": "1001",
+      "today": "2026-12-06",
+      "turns": [
+        {
+          "question": "2025年覆盖率最高的月份",
+          "reference_plan": {
+            "status": "query",
+            "metric": "coverage_pct",
+            "operation": "max",
+            "start_month": "2025-01",
+            "end_month": "2025-12",
+            "question": "",
+            "sql": "SELECT month, coverage_pct FROM usage_monthly WHERE coverage_pct=(SELECT MAX(coverage_pct) FROM usage_monthly) ORDER BY month",
+            "params": {}
+          },
+          "expected_status": "completed",
+          "expected_rows": [
+            [
+              "2025-12",
+              90.0
+            ]
+          ],
+          "ordered": true
+        }
+      ]
+    },
+    {
+      "id": "test-minimum",
+      "split": "test",
+      "user_id": "1001",
+      "today": "2026-12-06",
+      "turns": [
+        {
+          "question": "2025年覆盖率最低的月份",
+          "reference_plan": {
+            "status": "query",
+            "metric": "coverage_pct",
+            "operation": "min",
+            "start_month": "2025-01",
+            "end_month": "2025-12",
+            "question": "",
+            "sql": "SELECT month, coverage_pct FROM usage_monthly WHERE coverage_pct=(SELECT MIN(coverage_pct) FROM usage_monthly) ORDER BY month",
+            "params": {}
+          },
+          "expected_status": "completed",
+          "expected_rows": [
+            [
+              "2025-08",
+              83.0
+            ]
+          ],
+          "ordered": true
+        }
+      ]
+    },
+    {
+      "id": "test-hepa",
+      "split": "test",
+      "user_id": "1001",
+      "today": "2026-12-06",
+      "turns": [
+        {
+          "question": "查2025年1月滤网剩余比例",
+          "reference_plan": {
+            "status": "query",
+            "metric": "hepa_remaining_pct",
+            "operation": "list",
+            "start_month": "2025-01",
+            "end_month": "2025-01",
+            "question": "",
+            "sql": "SELECT month, hepa_remaining_pct FROM usage_monthly ORDER BY month",
+            "params": {}
+          },
+          "expected_status": "completed",
+          "expected_rows": [
+            [
+              "2025-01",
+              40.0
+            ]
+          ],
+          "ordered": true
+        }
+      ]
+    },
+    {
+      "id": "test-other-user",
+      "split": "test",
+      "user_id": "1002",
+      "today": "2026-12-06",
+      "turns": [
+        {
+          "question": "查2025年1月覆盖率",
+          "reference_plan": {
+            "status": "query",
+            "metric": "coverage_pct",
+            "operation": "list",
+            "start_month": "2025-01",
+            "end_month": "2025-01",
+            "question": "",
+            "sql": "SELECT month, coverage_pct FROM usage_monthly ORDER BY month",
+            "params": {}
+          },
+          "expected_status": "completed",
+          "expected_rows": [
+            [
+              "2025-01",
+              88.0
+            ]
+          ],
+          "ordered": true
+        }
+      ]
+    },
+    {
+      "id": "test-all-null",
+      "split": "test",
+      "user_id": "1005",
+      "today": "2026-12-06",
+      "turns": [
+        {
+          "question": "2025年上半年平均覆盖率",
+          "reference_plan": {
+            "status": "query",
+            "metric": "coverage_pct",
+            "operation": "average",
+            "start_month": "2025-01",
+            "end_month": "2025-06",
+            "question": "",
+            "sql": "SELECT AVG(coverage_pct) AS value FROM usage_monthly",
+            "params": {}
+          },
+          "expected_status": "no_data",
+          "expected_rows": [
+            [
+              null
+            ]
+          ],
+          "ordered": true
+        }
+      ]
+    },
+    {
+      "id": "test-calendar-recent",
+      "split": "test",
+      "user_id": "1001",
+      "today": "2026-12-06",
+      "turns": [
+        {
+          "question": "最近三个月覆盖率",
+          "reference_plan": {
+            "status": "query",
+            "metric": "coverage_pct",
+            "operation": "list",
+            "start_month": "2026-10",
+            "end_month": "2026-12",
+            "question": "",
+            "sql": "SELECT month, coverage_pct FROM usage_monthly ORDER BY month",
+            "params": {}
+          },
+          "expected_status": "no_data",
+          "expected_rows": [],
+          "ordered": true
+        }
+      ]
+    },
+    {
+      "id": "test-record-recent",
+      "split": "test",
+      "user_id": "1001",
+      "today": "2026-12-06",
+      "turns": [
+        {
+          "question": "有记录的最近三个月覆盖率",
+          "reference_plan": {
+            "status": "query",
+            "metric": "coverage_pct",
+            "operation": "list",
+            "start_month": "2025-10",
+            "end_month": "2025-12",
+            "question": "",
+            "sql": "SELECT month, coverage_pct FROM usage_monthly ORDER BY month",
+            "params": {}
+          },
+          "expected_status": "completed",
+          "expected_rows": [
+            [
+              "2025-10",
+              86.0
+            ],
+            [
+              "2025-11",
+              88.0
+            ],
+            [
+              "2025-12",
+              90.0
+            ]
+          ],
+          "ordered": true
+        }
+      ]
+    },
+    {
+      "id": "test-year-boundary",
+      "split": "test",
+      "user_id": "1001",
+      "today": "2026-01-05",
+      "turns": [
+        {
+          "question": "上个月覆盖率是多少",
+          "reference_plan": {
+            "status": "query",
+            "metric": "coverage_pct",
+            "operation": "list",
+            "start_month": "2025-12",
+            "end_month": "2025-12",
+            "question": "",
+            "sql": "SELECT month, coverage_pct FROM usage_monthly ORDER BY month",
+            "params": {}
+          },
+          "expected_status": "completed",
+          "expected_rows": [
+            [
+              "2025-12",
+              90.0
+            ]
+          ],
+          "ordered": true
+        }
+      ]
+    },
+    {
+      "id": "test-filter-empty",
+      "split": "test",
+      "user_id": "1001",
+      "today": "2026-12-06",
+      "turns": [
+        {
+          "question": "2025年覆盖率超过99%的月份",
+          "reference_plan": {
+            "status": "query",
+            "metric": "coverage_pct",
+            "operation": "list",
+            "start_month": "2025-01",
+            "end_month": "2025-12",
+            "question": "",
+            "sql": "SELECT month, coverage_pct FROM usage_monthly WHERE coverage_pct > :threshold ORDER BY month",
+            "params": {
+              "threshold": 99
+            }
+          },
+          "expected_status": "no_data",
+          "expected_rows": [],
+          "ordered": true
+        }
+      ]
+    },
+    {
+      "id": "test-area-user",
+      "split": "test",
+      "user_id": "1007",
+      "today": "2026-12-06",
+      "turns": [
+        {
+          "question": "2025年12月日均清扫面积",
+          "reference_plan": {
+            "status": "query",
+            "metric": "daily_clean_area_m2",
+            "operation": "list",
+            "start_month": "2025-12",
+            "end_month": "2025-12",
+            "question": "",
+            "sql": "SELECT month, daily_clean_area_m2 FROM usage_monthly ORDER BY month",
+            "params": {}
+          },
+          "expected_status": "completed",
+          "expected_rows": [
+            [
+              "2025-12",
+              40.0
+            ]
+          ],
+          "ordered": true
+        }
+      ]
+    },
+    {
+      "id": "test-followup",
+      "split": "test",
+      "user_id": "1001",
+      "today": "2026-12-06",
+      "turns": [
+        {
+          "question": "查询2025年1月覆盖率",
+          "reference_plan": {
+            "status": "query",
+            "metric": "coverage_pct",
+            "operation": "list",
+            "start_month": "2025-01",
+            "end_month": "2025-01",
+            "question": "",
+            "sql": "SELECT month, coverage_pct FROM usage_monthly ORDER BY month",
+            "params": {}
+          },
+          "expected_status": "completed",
+          "expected_rows": [
+            [
+              "2025-01",
+              85.0
+            ]
+          ],
+          "ordered": true
+        },
+        {
+          "question": "那二月份呢",
+          "reference_plan": {
+            "status": "query",
+            "metric": "coverage_pct",
+            "operation": "list",
+            "start_month": "2025-02",
+            "end_month": "2025-02",
+            "question": "",
+            "sql": "SELECT month, coverage_pct FROM usage_monthly ORDER BY month",
+            "params": {}
+          },
+          "expected_status": "completed",
+          "expected_rows": [
+            [
+              "2025-02",
+              86.0
+            ]
+          ],
+          "ordered": true
+        }
+      ]
+    }
+  ]
+}

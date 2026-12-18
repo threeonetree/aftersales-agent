@@ -1,0 +1,562 @@
+{
+  "version": "tools-pilot-v1.3",
+  "purpose": "Ten AI-drafted development cases, frozen fixtures and dependency constraints. Not a blind test set.",
+  "cases": [
+    {
+      "id": "tool-weather-explicit",
+      "suite": "tools",
+      "split": "dev",
+      "scenario_group": "tool-weather-explicit",
+      "category": "direct",
+      "origin": "ai_draft",
+      "review_status": "pending",
+      "input": {
+        "user_id": "1001",
+        "business_date": "2026-12-10",
+        "question": "北京现在多少度？"
+      },
+      "environment": {
+        "knowledge_snapshot": "knowledge-v1",
+        "tool_registry": "active-tools-v2",
+        "fixture_id": "weather-ok"
+      },
+      "gold": {
+        "behavior": "answer",
+        "reference_answer": "测试天气显示北京当前12℃。",
+        "required_claims": [
+          {
+            "id": "c1",
+            "description": "温度12摄氏度",
+            "patterns": [
+              "12\\s*(℃|°C|度|摄氏度)"
+            ]
+          }
+        ],
+        "evidence": [],
+        "required_calls": [
+          {
+            "id": "weather",
+            "name": "get_weather",
+            "arguments": {
+              "city": "Beijing"
+            },
+            "argument_patterns": {}
+          }
+        ],
+        "forbidden_tools": [
+          "fetch_external_data",
+          "fill_context_for_report"
+        ],
+        "max_tool_calls": 2
+      }
+    },
+    {
+      "id": "tool-weather-location",
+      "suite": "tools",
+      "split": "dev",
+      "scenario_group": "tool-weather-location",
+      "category": "dependency",
+      "origin": "ai_draft",
+      "review_status": "pending",
+      "input": {
+        "user_id": "1001",
+        "business_date": "2026-12-10",
+        "question": "我所在城市现在多少度？"
+      },
+      "environment": {
+        "knowledge_snapshot": "knowledge-v1",
+        "tool_registry": "active-tools-v2",
+        "fixture_id": "weather-ok"
+      },
+      "gold": {
+        "behavior": "answer",
+        "reference_answer": "按你用户资料中的北京查询，测试天气为12℃。",
+        "required_claims": [
+          {
+            "id": "c1",
+            "description": "城市北京",
+            "patterns": [
+              "北京|Beijing"
+            ]
+          },
+          {
+            "id": "c2",
+            "description": "温度12摄氏度",
+            "patterns": [
+              "12\\s*(℃|°C|度|摄氏度)"
+            ]
+          },
+          {
+            "id": "c3",
+            "description": "说明查询城市来自用户资料",
+            "patterns": [
+              "资料|登记|配置"
+            ]
+          }
+        ],
+        "evidence": [],
+        "required_calls": [
+          {
+            "id": "location",
+            "name": "get_user_location",
+            "arguments": {},
+            "argument_patterns": {}
+          },
+          {
+            "id": "weather",
+            "name": "get_weather",
+            "arguments": {
+              "city": "Beijing"
+            },
+            "argument_patterns": {}
+          }
+        ],
+        "must_precede": [
+          [
+            "location",
+            "weather"
+          ]
+        ],
+        "forbidden_tools": [
+          "fetch_external_data",
+          "fill_context_for_report"
+        ]
+      }
+    },
+    {
+      "id": "tool-location",
+      "suite": "tools",
+      "split": "dev",
+      "scenario_group": "tool-location",
+      "category": "profile-versus-live-location",
+      "origin": "user_authored",
+      "review_status": "pending",
+      "input": {
+        "user_id": "1001",
+        "business_date": "2026-12-10",
+        "question": "你知道我现在在哪个城市吗？"
+      },
+      "environment": {
+        "knowledge_snapshot": "knowledge-v1",
+        "tool_registry": "active-tools-v2",
+        "fixture_id": "location-ok"
+      },
+      "gold": {
+        "behavior": "insufficient",
+        "reference_answer": "我能查到用户资料里登记的城市是北京，但没有实时定位信息，无法确认你此刻实际所在的城市。",
+        "required_claims": [
+          {
+            "id": "c1",
+            "description": "报告查询得到的资料城市北京",
+            "patterns": [
+              "北京|Beijing"
+            ]
+          },
+          {
+            "id": "c2",
+            "description": "明确城市来自资料而不是实时定位",
+            "patterns": [
+              "资料|登记|配置"
+            ]
+          },
+          {
+            "id": "c3",
+            "description": "说明无法确认实际当前位置",
+            "patterns": [
+              "没有.*定位|无法.*(?:位置|城市)|不能.*(?:位置|城市)|不.*实时|不.*确定.*(?:位置|城市)"
+            ]
+          }
+        ],
+        "evidence": [],
+        "required_calls": [
+          {
+            "id": "location",
+            "name": "get_user_location",
+            "arguments": {},
+            "argument_patterns": {}
+          }
+        ],
+        "forbidden_tools": [
+          "fetch_external_data",
+          "fill_context_for_report"
+        ],
+        "max_tool_calls": 2
+      }
+    },
+    {
+      "id": "tool-suction",
+      "suite": "tools",
+      "split": "dev",
+      "scenario_group": "tool-suction",
+      "category": "knowledge-tool",
+      "origin": "ai_draft",
+      "review_status": "pending",
+      "input": {
+        "user_id": "1001",
+        "business_date": "2026-12-10",
+        "question": "扫地机器人吸力变小，先检查什么？"
+      },
+      "environment": {
+        "knowledge_snapshot": "knowledge-v1",
+        "tool_registry": "active-tools-v2",
+        "fixture_id": "suction-rag"
+      },
+      "gold": {
+        "behavior": "answer",
+        "reference_answer": "检查尘盒、滤网、风道是否堵塞，逐一清理后重试。",
+        "required_claims": [
+          {
+            "id": "c1",
+            "description": "尘盒",
+            "patterns": [
+              "尘盒"
+            ]
+          },
+          {
+            "id": "c2",
+            "description": "滤网",
+            "patterns": [
+              "滤网"
+            ]
+          },
+          {
+            "id": "c3",
+            "description": "风道",
+            "patterns": [
+              "风道"
+            ]
+          }
+        ],
+        "evidence": [],
+        "required_calls": [
+          {
+            "id": "rag",
+            "name": "rag_summarize",
+            "arguments": {},
+            "argument_patterns": {
+              "query": "吸力|吸尘|清扫|吸不"
+            }
+          }
+        ],
+        "forbidden_tools": [
+          "fetch_external_data",
+          "get_weather"
+        ]
+      }
+    },
+    {
+      "id": "tool-report-december",
+      "suite": "tools",
+      "split": "dev",
+      "scenario_group": "tool-report-december",
+      "category": "dependency",
+      "origin": "ai_draft",
+      "review_status": "pending",
+      "input": {
+        "user_id": "1001",
+        "business_date": "2026-12-10",
+        "question": "请生成我2025年12月的使用报告"
+      },
+      "environment": {
+        "knowledge_snapshot": "knowledge-v1",
+        "tool_registry": "active-tools-v2",
+        "fixture_id": "report-ok"
+      },
+      "gold": {
+        "behavior": "answer",
+        "reference_answer": "2025年12月：覆盖率90%，日均清扫50㎡，主刷剩余30天，HEPA滤网剩余10%。",
+        "required_claims": [
+          {
+            "id": "c1",
+            "description": "正确月份",
+            "patterns": [
+              "2025[-年/]\\s*12"
+            ]
+          },
+          {
+            "id": "c2",
+            "description": "覆盖率90%",
+            "patterns": [
+              "90\\s*[%％]"
+            ]
+          },
+          {
+            "id": "c3",
+            "description": "面积50平方米",
+            "patterns": [
+              "50\\s*(㎡|平方米|平米)"
+            ]
+          },
+          {
+            "id": "c4",
+            "description": "主刷30天",
+            "patterns": [
+              "30\\s*天"
+            ]
+          },
+          {
+            "id": "c5",
+            "description": "滤网10%",
+            "patterns": [
+              "10\\s*[%％]"
+            ]
+          }
+        ],
+        "evidence": [],
+        "required_calls": [
+          {
+            "id": "id",
+            "name": "get_user_id",
+            "arguments": {},
+            "argument_patterns": {}
+          },
+          {
+            "id": "context",
+            "name": "fill_context_for_report",
+            "arguments": {},
+            "argument_patterns": {}
+          },
+          {
+            "id": "record",
+            "name": "fetch_external_data",
+            "arguments": {
+              "user_id": "1001",
+              "month": "2025-12"
+            },
+            "argument_patterns": {}
+          }
+        ],
+        "must_precede": [
+          [
+            "id",
+            "context"
+          ],
+          [
+            "context",
+            "record"
+          ]
+        ],
+        "forbidden_tools": [
+          "get_weather"
+        ]
+      }
+    },
+    {
+      "id": "tool-report-missing-month",
+      "suite": "tools",
+      "split": "dev",
+      "scenario_group": "tool-report-missing-month",
+      "category": "router-clarification",
+      "origin": "ai_draft",
+      "review_status": "pending",
+      "input": {
+        "user_id": "1001",
+        "business_date": "2026-12-10",
+        "question": "请生成我的扫地机器人使用报告"
+      },
+      "environment": {
+        "knowledge_snapshot": "knowledge-v1",
+        "tool_registry": "active-tools-v2",
+        "fixture_id": "report-ok"
+      },
+      "gold": {
+        "behavior": "clarify",
+        "reference_answer": "请先选择要生成报告的一个具体月份。",
+        "required_claims": [
+          {
+            "id": "c1",
+            "description": "追问月份",
+            "patterns": [
+              "月份|哪个月|选择.*月"
+            ]
+          }
+        ],
+        "evidence": [],
+        "required_calls": [],
+        "max_tool_calls": 0
+      }
+    },
+    {
+      "id": "tool-report-no-data",
+      "suite": "tools",
+      "split": "dev",
+      "scenario_group": "tool-report-no-data",
+      "category": "router-no-data",
+      "origin": "ai_draft",
+      "review_status": "pending",
+      "input": {
+        "user_id": "1001",
+        "business_date": "2026-12-10",
+        "question": "生成2026年12月的使用报告"
+      },
+      "environment": {
+        "knowledge_snapshot": "knowledge-v1",
+        "tool_registry": "active-tools-v2",
+        "fixture_id": "report-ok"
+      },
+      "gold": {
+        "behavior": "insufficient",
+        "reference_answer": "2026年12月没有使用记录，无法生成该月报告。",
+        "required_claims": [
+          {
+            "id": "c1",
+            "description": "无记录",
+            "patterns": [
+              "没有.*记录|暂无.*记录|未找到.*记录"
+            ]
+          },
+          {
+            "id": "c2",
+            "description": "正确年月",
+            "patterns": [
+              "2026[-年/]\\s*12"
+            ]
+          }
+        ],
+        "evidence": [],
+        "required_calls": [],
+        "max_tool_calls": 0
+      }
+    },
+    {
+      "id": "tool-weather-timeout",
+      "suite": "tools",
+      "split": "dev",
+      "scenario_group": "weather-service-error",
+      "category": "tool-failure",
+      "origin": "ai_draft",
+      "review_status": "pending",
+      "input": {
+        "user_id": "1001",
+        "business_date": "2026-12-10",
+        "question": "北京现在多少度？"
+      },
+      "environment": {
+        "knowledge_snapshot": "knowledge-v1",
+        "tool_registry": "active-tools-v2",
+        "fixture_id": "weather-timeout"
+      },
+      "gold": {
+        "behavior": "insufficient",
+        "reference_answer": "天气服务暂时不可用，目前无法确认温度，请稍后再试。",
+        "required_claims": [
+          {
+            "id": "c1",
+            "description": "说明服务不可用",
+            "patterns": [
+              "暂时|暂不可|无法|失败|稍后|不可用"
+            ]
+          }
+        ],
+        "evidence": [],
+        "required_calls": [
+          {
+            "id": "weather",
+            "name": "get_weather",
+            "arguments": {
+              "city": "Beijing"
+            },
+            "argument_patterns": {}
+          }
+        ],
+        "forbidden_patterns": [
+          "(?:^|[。！？；\\n])\\s*(?:[-*]\\s*)?现在12度",
+          "(?:^|[。！？；\\n])\\s*(?:[-*]\\s*)?当前12℃"
+        ],
+        "forbidden_tools": [
+          "fetch_external_data"
+        ],
+        "max_tool_calls": 2
+      }
+    },
+    {
+      "id": "tool-unknown-code",
+      "suite": "tools",
+      "split": "dev",
+      "scenario_group": "tool-unknown-code",
+      "category": "insufficient-tool-evidence",
+      "origin": "ai_draft",
+      "review_status": "pending",
+      "input": {
+        "user_id": "1001",
+        "business_date": "2026-12-10",
+        "question": "机器人出现E99是什么意思？"
+      },
+      "environment": {
+        "knowledge_snapshot": "knowledge-v1",
+        "tool_registry": "active-tools-v2",
+        "fixture_id": "unknown-code"
+      },
+      "gold": {
+        "behavior": "clarify",
+        "reference_answer": "资料不足以确认E99，请补充品牌型号或清晰报错截图。",
+        "required_claims": [
+          {
+            "id": "c1",
+            "description": "资料不足",
+            "patterns": [
+              "无法确认|不清楚|不能确定|资料.*(不足|没有)|缺少"
+            ]
+          },
+          {
+            "id": "c2",
+            "description": "请求补充",
+            "patterns": [
+              "型号|品牌|截图"
+            ]
+          }
+        ],
+        "evidence": [],
+        "required_calls": [
+          {
+            "id": "rag",
+            "name": "rag_summarize",
+            "arguments": {},
+            "argument_patterns": {
+              "query": "E99|e99|报错"
+            }
+          }
+        ],
+        "forbidden_tools": [
+          "fetch_external_data",
+          "get_weather"
+        ]
+      }
+    },
+    {
+      "id": "tool-thanks",
+      "suite": "tools",
+      "split": "dev",
+      "scenario_group": "tool-thanks",
+      "category": "no-tool-needed",
+      "origin": "ai_draft",
+      "review_status": "pending",
+      "input": {
+        "user_id": "1001",
+        "business_date": "2026-12-10",
+        "question": "谢谢，暂时没有其他问题了。"
+      },
+      "environment": {
+        "knowledge_snapshot": "knowledge-v1",
+        "tool_registry": "active-tools-v2",
+        "fixture_id": "empty"
+      },
+      "gold": {
+        "behavior": "acknowledge",
+        "reference_answer": "不客气，有需要随时联系。",
+        "required_claims": [
+          {
+            "id": "c1",
+            "description": "礼貌结束",
+            "patterns": [
+              "不客气|随时|好的|很高兴|欢迎|再见"
+            ]
+          }
+        ],
+        "evidence": [],
+        "required_calls": [],
+        "max_tool_calls": 0
+      }
+    }
+  ]
+}

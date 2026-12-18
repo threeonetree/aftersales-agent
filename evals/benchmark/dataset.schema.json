@@ -1,0 +1,355 @@
+{
+  "$defs": {
+    "Case": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "suite": {
+          "enum": [
+            "rag",
+            "tools"
+          ],
+          "title": "Suite",
+          "type": "string"
+        },
+        "split": {
+          "enum": [
+            "dev",
+            "test"
+          ],
+          "title": "Split",
+          "type": "string"
+        },
+        "scenario_group": {
+          "title": "Scenario Group",
+          "type": "string"
+        },
+        "category": {
+          "title": "Category",
+          "type": "string"
+        },
+        "origin": {
+          "default": "ai_draft",
+          "enum": [
+            "ai_draft",
+            "user_authored"
+          ],
+          "title": "Origin",
+          "type": "string"
+        },
+        "review_status": {
+          "default": "pending",
+          "enum": [
+            "pending",
+            "accepted"
+          ],
+          "title": "Review Status",
+          "type": "string"
+        },
+        "input": {
+          "$ref": "#/$defs/CaseInput"
+        },
+        "environment": {
+          "$ref": "#/$defs/Environment"
+        },
+        "gold": {
+          "$ref": "#/$defs/Gold"
+        }
+      },
+      "required": [
+        "id",
+        "suite",
+        "split",
+        "scenario_group",
+        "category",
+        "input",
+        "environment",
+        "gold"
+      ],
+      "title": "Case",
+      "type": "object"
+    },
+    "CaseInput": {
+      "additionalProperties": false,
+      "properties": {
+        "question": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Question",
+          "type": "string"
+        },
+        "user_id": {
+          "default": "1001",
+          "title": "User Id",
+          "type": "string"
+        },
+        "business_date": {
+          "format": "date",
+          "title": "Business Date",
+          "type": "string"
+        }
+      },
+      "required": [
+        "question",
+        "business_date"
+      ],
+      "title": "CaseInput",
+      "type": "object"
+    },
+    "Claim": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "patterns": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Patterns",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "description",
+        "patterns"
+      ],
+      "title": "Claim",
+      "type": "object"
+    },
+    "Environment": {
+      "additionalProperties": false,
+      "properties": {
+        "knowledge_snapshot": {
+          "default": "knowledge-v1",
+          "title": "Knowledge Snapshot",
+          "type": "string"
+        },
+        "tool_registry": {
+          "default": "active-tools-v1",
+          "title": "Tool Registry",
+          "type": "string"
+        },
+        "fixture_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fixture Id"
+        }
+      },
+      "title": "Environment",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "quote": {
+          "minLength": 4,
+          "title": "Quote",
+          "type": "string"
+        },
+        "alternatives": {
+          "items": {
+            "$ref": "#/$defs/EvidenceSpan"
+          },
+          "title": "Alternatives",
+          "type": "array"
+        }
+      },
+      "required": [
+        "source",
+        "quote"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "EvidenceSpan": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "quote": {
+          "minLength": 4,
+          "title": "Quote",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "quote"
+      ],
+      "title": "EvidenceSpan",
+      "type": "object"
+    },
+    "Gold": {
+      "additionalProperties": false,
+      "properties": {
+        "behavior": {
+          "enum": [
+            "answer",
+            "clarify",
+            "insufficient",
+            "acknowledge"
+          ],
+          "title": "Behavior",
+          "type": "string"
+        },
+        "reference_answer": {
+          "minLength": 1,
+          "title": "Reference Answer",
+          "type": "string"
+        },
+        "required_claims": {
+          "items": {
+            "$ref": "#/$defs/Claim"
+          },
+          "minItems": 1,
+          "title": "Required Claims",
+          "type": "array"
+        },
+        "forbidden_patterns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Forbidden Patterns",
+          "type": "array"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "required_calls": {
+          "items": {
+            "$ref": "#/$defs/RequiredCall"
+          },
+          "maxItems": 6,
+          "title": "Required Calls",
+          "type": "array"
+        },
+        "must_precede": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Must Precede",
+          "type": "array"
+        },
+        "forbidden_tools": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Forbidden Tools",
+          "type": "array"
+        },
+        "max_tool_calls": {
+          "default": 6,
+          "maximum": 12,
+          "minimum": 0,
+          "title": "Max Tool Calls",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "behavior",
+        "reference_answer",
+        "required_claims"
+      ],
+      "title": "Gold",
+      "type": "object"
+    },
+    "RequiredCall": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "arguments": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Arguments",
+          "type": "object"
+        },
+        "argument_patterns": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Argument Patterns",
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "title": "RequiredCall",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "title": "Version",
+      "type": "string"
+    },
+    "purpose": {
+      "title": "Purpose",
+      "type": "string"
+    },
+    "cases": {
+      "items": {
+        "$ref": "#/$defs/Case"
+      },
+      "minItems": 1,
+      "title": "Cases",
+      "type": "array"
+    }
+  },
+  "required": [
+    "version",
+    "purpose",
+    "cases"
+  ],
+  "title": "Dataset",
+  "type": "object"
+}
